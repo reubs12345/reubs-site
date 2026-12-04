@@ -441,3 +441,27 @@
   .band-legion .chip{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.15)}
   .band-legion .chip:hover{background:#E8B04A;color:#4A0B0B}
   @media(prefers-reduced-motion:reduce){.live-tag i{animation:none}}
+
+  /* ===== Stacks post-quantum roadmap band ===== */
+  .band-pq{position:relative;color:#fff;background:radial-gradient(700px 400px at 100% 0%,rgba(252,100,50,.28),transparent 70%),#0C0C0D}
+  .band-pq::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 90%);mask-image:linear-gradient(180deg,#000,transparent 90%)}
+  .band-pq .wrap{position:relative}
+  .band-pq .label{color:var(--orange)}
+  .band-pq h2{color:#fff;max-width:760px}
+  .rm-intro{margin-top:12px;max-width:680px;font-size:18px;color:rgba(255,255,255,.72)}
+  .rm-steps{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:34px}
+  .rm-steps::before{content:"";position:absolute;left:8px;right:8px;top:9px;height:2px;background:linear-gradient(90deg,var(--orange),rgba(252,100,50,.15))}
+  .rm-step{position:relative;padding-top:30px}
+  .rm-step::before{content:"";position:absolute;left:0;top:2px;width:16px;height:16px;border-radius:50%;background:#0C0C0D;border:2px solid var(--orange)}
+  .rm-step.done::before{background:var(--orange);box-shadow:0 0 0 5px rgba(252,100,50,.2)}
+  .rm-step>*{display:block}
+  .rm-when{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--orange)}
+  .rm-step h3{margin-top:6px;font-size:18px;font-weight:800;letter-spacing:-.01em;color:#fff}
+  .rm-step p{margin-top:6px;font-size:14px;line-height:1.5;color:rgba(255,255,255,.65)}
+  .rm-step{background:none}
+  .rm-steps .rm-step{padding:30px 16px 18px 0}
+  .rm-foot{display:flex;align-items:center;flex-wrap:wrap;gap:16px;margin-top:30px}
+  .rm-foot span{font-size:13px;color:rgba(255,255,255,.5)}
+  @media(max-width:760px){.rm-steps{grid-template-columns:1fr 1fr;row-gap:22px}.rm-steps::before{display:none}}
+  .band-pq .btn-primary{background:var(--orange);color:#fff;box-shadow:0 10px 30px -8px rgba(252,100,50,.8)}
+  .band-pq .btn-primary:hover{background:#ff7a4d}

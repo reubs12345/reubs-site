@@ -32,6 +32,13 @@ DATA = {
    ("Nov 3", "https://x.com/Stacks/status/2117647454002954485", "BitGo clients can now access Bitcoin staking on Stacks without moving their BTC."),
    ("Oct 16", "https://x.com/Stacks/status/2110841794959470594", "Stacks Q3 recap: 735 BTC across Bonds 1 & 2, staked STX up 25%+ and DEX volume at a 12-month high."),
   ],
+  "roadmap": {"title": "Next on the Stacks post-quantum roadmap", "date": "Dec 4, 2026", "url": "https://www.stacks.co/blog/next-on-the-stacks-pq-roadmap-protected-block-production-and-assets-by-april-2027",
+    "intro": "Stacks Labs is targeting April 2027 for post-quantum protected block production and an opt-in post-quantum vault for assets.",
+    "steps": [("Done", "PQ sBTC transfer", "A post-quantum sBTC transfer on mainnet, as a proof of concept"),
+              ("Q1 2027", "Staking key privacy", "New Bitcoin staking bonds hide the staker's public key while BTC is locked"),
+              ("Apr 2027", "Protected blocks + PQ vault", "Blocks signed with a post-quantum signature too, plus an opt-in vault for assets"),
+              ("H2 2027", "Native PQ signing", "Accounts can opt in to post-quantum keys, via a hard fork and SIP vote")],
+    "note": "Proposals from Stacks Labs, subject to development, audits and governance votes."},
   "bridges": [
    ("sBTC Bridge", "Bring your BTC to Stacks as sBTC — 1:1 Bitcoin you can use in DeFi.", "https://sbtc.stacks.co/", "sbtc.stacks.co"),
    ("USDC Bridge", "Move USDC from Ethereum to Stacks as USDCx.", "https://bridge.stacks.co/usdc/eth/stx", "bridge.stacks.co"),
@@ -190,12 +197,14 @@ DATA["stx-legion"] = {
             ("x", "Join the X chat", "https://x.com/i/chat/group_join/g2094436853315182765/9m6NFbUJ3Q"),
             ("web", "Bounties on Zero Authority", "https://zeroauthoritydao.com/bounty-hub/72bc33ef-ada8-4d1a-bc68-551df2032f0d")],
   "stats_big": ("747K", "Impressions from bounty posts"),
-  "stats": [("13", "Bounties hosted"), ("795", "Total entries"), ("47.9K", "Total engagements"), ("6,500", "STX reward pools")],
+  "stats": [("14", "Bounties hosted"), ("915", "Total entries"), ("47.9K", "Total engagements"), ("9,000", "STX reward pools")],
   # Current open bounty: (title, url, pool, posted, ends). Set to None when nothing is live.
-  "live_bounty": None,
+  "live_bounty": ("2,500 $STX Giveaway · Week 2/3: If you could borrow against your Bitcoin in self-custody, what would you use it for?", "https://x.com/reubs_btc/status/2128145522468782260", "2,500", "Dec 2", "Dec 8",
+                  "Quote the post with your answer, include 'Stacks ($STX) is building Bitcoin Capital Markets' and follow @Stacks. 10 winners of 250 STX each.", "Enter on X"),
   "asof": "Zero Authority bounties · Aug–Nov 2026",
   # Bounties — update weekly from the Notion "STX Legion Bounty Tracker": (week, title, url, entries, impressions, engagement, pool)
   "bounties": [
+   ("Nov 25", "2,500 $STX Giveaway · Week 1/3: What should your Bitcoin be able to do that it can't today?", "https://x.com/reubs_btc/status/2125622636570947858", 120, None, None, "2,500"),
    ("Nov 20", "Why Bitcoin Needs Capital Markets, and How Stacks Is Building Them", "https://zeroauthoritydao.com/bounty/1d6a0519-e084-415a-89e1-3223ac8f0952", 74, 78098, 7039, 500),
    ("Nov 13", "Stacks Clipping Bounty for New Era, Wolf of All Streets and The Block", "https://zeroauthoritydao.com/bounty/9e2ca501-3465-4fb8-962a-3b4b1a6e74fe", 51, 38830, 3013, 500),
    ("Nov 5", "Stacks Bitcoin Staking Bond 3 fills 1,005 BTC with Bullish and 21Shares participating", "https://zeroauthoritydao.com/bounty/07833f29-8601-4255-90bd-825e1f0d3748", 83, 129284, 7336, 500),
@@ -369,22 +378,22 @@ def k(n):
 def live_bounty_html(lb):
     if not lb:
         return ""
-    t, u, pool, posted, ends = lb
+    t, u, pool, posted, ends, desc, cta = lb
     return f'''<a class="b-live" href="{u}" target="_blank" rel="noopener">
       <div class="b-live-main">
         <div class="b-live-tags"><span class="live-tag"><i></i>Live</span><span>Posted {esc(posted)} · Ends {esc(ends)}</span></div>
         <h3>{hl(t)}</h3>
-        <p>Clip Muneeb's recent interviews on New Era, Wolf of All Streets and The Block, and share them on X.</p>
+        <p>{hl(desc)}</p>
       </div>
-      <div class="b-live-side"><b>{pool}</b><span>STX reward pool</span><span class="b-live-cta">Enter the bounty →</span></div>
+      <div class="b-live-side"><b>{pool}</b><span>STX reward pool</span><span class="b-live-cta">{esc(cta)} →</span></div>
     </a>'''
 
 def bounties_html(items):
     return "".join(f'''<a class="bounty" href="{u}" target="_blank" rel="noopener">
         <div class="b-top"><span class="b-week">Week of {esc(w)}</span><span class="b-pool">{pool} STX</span></div>
         <h3>{hl(t)}</h3>
-        <div class="b-stats"><span><b>{e}</b> entries</span><span><b>{k(i)}</b> impressions</span><span><b>{k(g)}</b> engagements</span></div>
-        <span class="post-more">View bounty →</span></a>''' for w, t, u, e, i, g, pool in items)
+        <div class="b-stats">{"".join(f"<span><b>{v}</b> {lbl}</span>" for v, lbl in ((e, "entries"), (k(i) if i else None, "impressions"), (k(g) if g else None, "engagements")) if v)}</div>
+        <span class="post-more">{"View on X" if "x.com/" in u else "View bounty"} →</span></a>''' for w, t, u, e, i, g, pool in items)
 
 TL_ICONS = {
  "rocket": "M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2M14 4c3-1 6-1 6-1s0 3-1 6l-6 6-5-5 6-6zM9 10l-3 1-2 3 4 1M14 15l-1 3-3 2-1-4",
@@ -529,6 +538,20 @@ def page(key):
       <div class="bar"><i></i><i></i><i></i><span>{label}</span><b>Visit {label} ↗</b></div>
       <img src="../assets/{img}" alt="{esc(d['title'])} website" loading="lazy">
     </a>
+  </div>
+</section>"""
+        if "roadmap" in d:
+            r = d["roadmap"]
+            steps = "".join(f'<div class="rm-step{" done" if w == "Done" else ""}"><span class="rm-when">{esc(w)}</span><h3>{esc(t)}</h3><p>{esc(x)}</p></div>' for w, t, x in r["steps"])
+            extra_top += f"""
+
+<section class="band-pq">
+  <div class="wrap">
+    <div class="label">From the Stacks blog · {esc(r["date"])}</div>
+    <h2>{esc(r["title"])}</h2>
+    <p class="rm-intro">{esc(r["intro"])}</p>
+    <div class="rm-steps">{steps}</div>
+    <div class="rm-foot"><a class="btn btn-primary" href="{r["url"]}" target="_blank" rel="noopener">Read the full roadmap ↗</a><span>{esc(r["note"])}</span></div>
   </div>
 </section>"""
         if "bridges" in d:
