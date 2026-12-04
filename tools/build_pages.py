@@ -23,11 +23,12 @@ DATA = {
   "intro": "Stacks is the Bitcoin L2 bringing capital markets to Bitcoin — BTC staking with yield paid in bitcoin, DeFi and a clear roadmap toward privacy and post-quantum security.",
   "links": [("x", "@Stacks", "https://x.com/Stacks"), ("web", "stacks.co", "https://www.stacks.co/")],
   "stats_big": ("3,125+", "BTC deployed"),
-  "stats": [("4,200+", "BTC distributed"), ("1.6M", "Activated users"), ("493M", "STX locked"), ("3", "Staking bonds sold out")],
-  "asof": "Source: stacks.co · Nov 2026",
+  "stats": [("4,200+", "BTC distributed"), ("1.6M", "Activated users"), ("493M", "STX locked"), ("4", "Staking bonds sold out")],
+  "asof": "Source: stacks.co · Dec 2026",
   "feature": ("stacks-site.jpg", "https://www.stacks.co/", "stacks.co"),
   # Hand-picked @Stacks posts — update weekly: (date, url, short summary)
   "official": [
+   ("Dec 3", "https://x.com/Stacks/status/2128506788035362923", "Bitcoin staking Bond 4 sells out at 1,045 BTC, with 21Shares back for a fourth bond and Bullish for a second."),
    ("Nov 5", "https://x.com/Stacks/status/2118374509757845952", "Bitcoin staking Bond 3 fills with 1,005 BTC, with Bullish and 21Shares taking part."),
    ("Nov 3", "https://x.com/Stacks/status/2117647454002954485", "BitGo clients can now access Bitcoin staking on Stacks without moving their BTC."),
    ("Oct 16", "https://x.com/Stacks/status/2110841794959470594", "Stacks Q3 recap: 735 BTC across Bonds 1 & 2, staked STX up 25%+ and DEX volume at a 12-month high."),
@@ -44,6 +45,8 @@ DATA = {
    ("USDC Bridge", "Move USDC from Ethereum to Stacks as USDCx.", "https://bridge.stacks.co/usdc/eth/stx", "bridge.stacks.co"),
   ],
   "podcasts": [
+   ("When Shift Happens", "@KevinWSHPod", "Nov 23", "https://x.com/KevinWSHPod/status/2124855434981068894", 'Muneeb Ali: "We built a network that paid out $500 million in Bitcoin"',
+    ["From one burger a day to Princeton and the first Y Combinator batch", "Why Bitcoin's next frontier is the execution layer", "Earning yield from cold storage and protocol bonds explained"], "pod-wsh.jpg"),
    ("New Era Finance Podcast", "@new_era_finance", "Nov 12", "https://x.com/new_era_finance/status/2120939689515610454",
     "Muneeb Ali: \"I think the bottom is in\"",
     ["Why negative news stopped moving the price", "The quantum question and self-custody", "Bitcoin as an income-generating asset"], "pod-new-era.jpg"),
@@ -305,11 +308,11 @@ PAGE_CSS = """
   .bridge h3{font-size:24px;font-weight:800;letter-spacing:-.02em}
   .bridge p{color:rgba(255,255,255,.7);font-size:15px;flex:1}
   .bridge .go{display:inline-flex;align-self:flex-start;align-items:center;gap:8px;margin-top:8px;background:var(--orange);color:#fff;font-weight:600;font-size:14px;padding:10px 16px;border-radius:999px}
-  .pods{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .pods{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
   @media(max-width:860px){.pods{grid-template-columns:1fr}}
   .pod{display:flex;flex-direction:column;gap:10px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:0 1px 2px rgba(12,12,13,.04),0 10px 30px -16px rgba(12,12,13,.14);transition:transform .2s ease,border-color .2s ease}
   .pod:hover{transform:translateY(-3px);border-color:var(--orange)}
-  .pod-thumb{position:relative;margin:-10px -10px 4px;border-radius:14px;overflow:hidden;aspect-ratio:16/9;background:#0C0C0D}
+  .pod-thumb{position:relative;margin:-10px -10px 4px;max-height:260px;border-radius:14px;overflow:hidden;aspect-ratio:16/9;background:#0C0C0D}
   .pod-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease}
   .pod:hover .pod-thumb img{transform:scale(1.04)}
   .pod-play{position:absolute;right:12px;bottom:12px;width:44px;height:44px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;box-shadow:0 8px 20px -6px rgba(0,0,0,.6)}
