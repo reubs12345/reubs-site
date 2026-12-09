@@ -113,9 +113,9 @@ DATA = {
   "stats": [("Weekly", "Every Wednesday"), ("2pm UK", "9am EST"), ("3", "Platforms: YouTube, X, TikTok"), ("Shorts", "On TikTok & YouTube")],
   # episodes: (num, date, watch_url, recap_url, bullets)
   "episodes": [
-   ("12", "Dec 9", "https://youtu.be/exenzDvCM6k", None,
+   ("12", "Dec 9", "https://youtu.be/exenzDvCM6k", "https://x.com/reubs_btc/status/2130677170620027166",
     ["$BTC back to $48K after wicking to $40.8K", "Cloudflare post-AI cryptography drama", "@Stacks targets post-quantum security by April 2027", "2,500 $STX giveaway winners"]),
-   ("11", "Dec 2", "https://youtu.be/fpVMtt_XhoA", None,
+   ("11", "Dec 2", "https://youtu.be/fpVMtt_XhoA", "https://x.com/reubs_btc/status/2128140225159532926",
     ["2,500 $STX giveaway winners revealed", "USD1 depegs to $0.94, WLFI -50%", "@Stacks Bond 4 starts: 1,045 BTC, ~3% BTC yield", "$BTC ~$60K after a -23% November"]),
    ("10", "Nov 25", "https://youtu.be/9juLjkQ0YDI", "https://x.com/reubs_btc/status/2125599463414858100",
     ["$BTC back to $59K", "@Stacks Bond 4 opens: 1,050 BTC", "@muneeb on When Shift Happens", "7,500 $STX giveaway launched"]),
