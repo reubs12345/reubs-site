@@ -108,11 +108,17 @@ DATA = {
   "tagline": "Weekly livestream on Stacks, Bitcoin and the market.",
   "intro": "Live every Wednesday, 2pm UK / 9am EST — the week in Bitcoin and Stacks, market data from Tenero, DeFi strategies and community spotlights.",
   "links": [("yt", "YouTube", "https://www.youtube.com/@reubsbtc"), ("x", "@StackedUpStream", "https://x.com/StackedUpStream"), ("tt", "TikTok", "https://www.tiktok.com/@stackedupcrypto")],
-  "stats_big": ("9", "Episodes so far"),
+  "stats_big": ("12", "Episodes so far"),
   "stats_big_live": "episodes",
   "stats": [("Weekly", "Every Wednesday"), ("2pm UK", "9am EST"), ("3", "Platforms: YouTube, X, TikTok"), ("Shorts", "On TikTok & YouTube")],
   # episodes: (num, date, watch_url, recap_url, bullets)
   "episodes": [
+   ("12", "Dec 9", "https://youtu.be/exenzDvCM6k", None,
+    ["$BTC back to $48K after wicking to $40.8K", "Cloudflare post-AI cryptography drama", "@Stacks targets post-quantum security by April 2027", "2,500 $STX giveaway winners"]),
+   ("11", "Dec 2", "https://youtu.be/fpVMtt_XhoA", None,
+    ["2,500 $STX giveaway winners revealed", "USD1 depegs to $0.94, WLFI -50%", "@Stacks Bond 4 starts: 1,045 BTC, ~3% BTC yield", "$BTC ~$60K after a -23% November"]),
+   ("10", "Nov 25", "https://youtu.be/9juLjkQ0YDI", "https://x.com/reubs_btc/status/2125599463414858100",
+    ["$BTC back to $59K", "@Stacks Bond 4 opens: 1,050 BTC", "@muneeb on When Shift Happens", "7,500 $STX giveaway launched"]),
    ("9", "Nov 18", "https://youtu.be/bgWcma1NQHo", "https://x.com/reubs_btc/status/2123081247853605236",
     ["$BTC drops 12% to $65k", "$STX steady at $0.28, 5th on CMC over 90 days", "Xverse launches multisig", "Zest airdrop claims open Nov 19"]),
    ("8", "Nov 11", "https://youtu.be/CDSTaj74gbU", "https://x.com/reubs_btc/status/2120545704024383632",
@@ -200,13 +206,14 @@ DATA["stx-legion"] = {
             ("x", "Join the X chat", "https://x.com/i/chat/group_join/g2094436853315182765/9m6NFbUJ3Q"),
             ("web", "Bounties on Zero Authority", "https://zeroauthoritydao.com/bounty-hub/72bc33ef-ada8-4d1a-bc68-551df2032f0d")],
   "stats_big": ("896K", "Impressions from bounty posts"),
-  "stats": [("14", "Bounties hosted"), ("915", "Total entries"), ("47.9K", "Total engagements"), ("9,000", "STX reward pools")],
+  "stats": [("15", "Bounties hosted"), ("915", "Total entries"), ("47.9K", "Total engagements"), ("11,500", "STX reward pools")],
   # Current open bounty: (title, url, pool, posted, ends). Set to None when nothing is live.
-  "live_bounty": ("2,500 $STX Giveaway · Week 2/3: If you could borrow against your Bitcoin in self-custody, what would you use it for?", "https://x.com/reubs_btc/status/2128145522468782260", "2,500", "Dec 2", "Dec 9",
-                  "Quote the post with your answer, include 'Stacks ($STX) is building Bitcoin Capital Markets' and follow @Stacks. 10 winners of 250 STX each, drawn live on Stacked Up.", "Enter on X"),
-  "asof": "Zero Authority bounties · Aug–Nov 2026",
+  "live_bounty": ("2,500 $STX Giveaway · Week 3/3: Which Bitcoin app on Stacks do you use most?", "https://x.com/reubs_btc/status/2130683556653617589", "2,500", "Dec 9", "Dec 16",
+                  "Quote the post with your answer, include 'Stacks ($STX) is building Bitcoin Capital Markets' and follow @Stacks. Verified X accounts, 250 views minimum. 10 winners of 250 STX each, drawn live on Stacked Up.", "Enter on X"),
+  "asof": "Zero Authority bounties & X giveaways · Aug–Dec 2026",
   # Bounties — update weekly from the Notion "STX Legion Bounty Tracker": (week, title, url, entries, impressions, engagement, pool)
   "bounties": [
+   ("Dec 2", "2,500 $STX Giveaway · Week 2/3: If you could borrow against your Bitcoin in self-custody, what would you use it for?", "https://x.com/reubs_btc/status/2128145522468782260", None, None, None, "2,500"),
    ("Nov 25", "2,500 $STX Giveaway · Week 1/3: What should your Bitcoin be able to do that it can't today?", "https://x.com/reubs_btc/status/2125622636570947858", 120, 149351, None, "2,500"),
    ("Nov 20", "Why Bitcoin Needs Capital Markets, and How Stacks Is Building Them", "https://zeroauthoritydao.com/bounty/1d6a0519-e084-415a-89e1-3223ac8f0952", 74, 78098, 7039, 500),
    ("Nov 13", "Stacks Clipping Bounty for New Era, Wolf of All Streets and The Block", "https://zeroauthoritydao.com/bounty/9e2ca501-3465-4fb8-962a-3b4b1a6e74fe", 51, 38830, 3013, 500),
@@ -463,17 +470,16 @@ def episodes_html(eps):
         if yt:
             vid = yt.rsplit("/", 1)[-1]
             thumb = f' style="background-image:url(\'https://i.ytimg.com/vi/{vid}/hqdefault.jpg\')"'
-        if i == 0:
-            thumb = ' style="background-image:url(\'../episode-thumbnail.jpg\')"'
         watch = (f'<a class="chip" href="{yt}" target="_blank" rel="noopener"><svg><use href="#i-yt"/></svg>Watch</a>' if yt
                  else f'<a class="chip" href="{recap}" target="_blank" rel="noopener"><svg><use href="#i-x"/></svg>Watch on X</a>')
         lis = "".join(f"<li>{hl(b)}</li>" for b in bullets)
+        recap_chip = f'<a class="chip" href="{recap}" target="_blank" rel="noopener"><svg><use href="#i-x"/></svg>Recap</a>' if recap else ""
         out.append(f"""      <div class="ep">
         <div class="ep-thumb"{thumb}><span class="tag">EP.{num}</span></div>
         <div class="ep-body">
           <div class="ep-date">{date}, 2026</div>
           <ul>{lis}</ul>
-          <div class="ep-links">{watch}<a class="chip" href="{recap}" target="_blank" rel="noopener"><svg><use href="#i-x"/></svg>Recap</a></div>
+          <div class="ep-links">{watch}{recap_chip}</div>
         </div>
       </div>""")
     return "\n".join(out)

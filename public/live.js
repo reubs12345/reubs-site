@@ -103,7 +103,7 @@
           : '<a class="chip" href="' + e.recap + '" target="_blank" rel="noopener"><svg><use href="#i-x"/></svg>Watch on X</a>';
         return '<div class="ep"><div class="ep-thumb"' + thumb + '><span class="tag">EP.' + e.num + '</span></div><div class="ep-body"><div class="ep-date">' + esc(e.date) + '</div><ul>' +
           e.bullets.map(function (b) { return '<li>' + hl(b) + '</li>'; }).join('') + '</ul><div class="ep-links">' + watch +
-          '<a class="chip" href="' + e.recap + '" target="_blank" rel="noopener"><svg><use href="#i-x"/></svg>Recap</a></div></div></div>';
+          (e.recap ? '<a class="chip" href="' + e.recap + '" target="_blank" rel="noopener"><svg><use href="#i-x"/></svg>Recap</a>' : '') + '</div></div></div>';
       }).join('');
     }
   });
