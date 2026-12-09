@@ -205,15 +205,15 @@ DATA["stx-legion"] = {
   "links": [("tg", "Join on Telegram", "https://t.me/+wcOPrJbqGfxiMTY0"),
             ("x", "Join the X chat", "https://x.com/i/chat/group_join/g2094436853315182765/9m6NFbUJ3Q"),
             ("web", "Bounties on Zero Authority", "https://zeroauthoritydao.com/bounty-hub/72bc33ef-ada8-4d1a-bc68-551df2032f0d")],
-  "stats_big": ("896K", "Impressions from bounty posts"),
-  "stats": [("15", "Bounties hosted"), ("915", "Total entries"), ("47.9K", "Total engagements"), ("11,500", "STX reward pools")],
+  "stats_big": ("1.04M", "Impressions from bounty posts"),
+  "stats": [("15", "Bounties hosted"), ("1,097", "Total entries"), ("56.9K", "Total engagements"), ("11,500", "STX reward pools")],
   # Current open bounty: (title, url, pool, posted, ends). Set to None when nothing is live.
   "live_bounty": ("2,500 $STX Giveaway · Week 3/3: Which Bitcoin app on Stacks do you use most?", "https://x.com/reubs_btc/status/2130683556653617589", "2,500", "Dec 9", "Dec 16",
                   "Quote the post with your answer, include 'Stacks ($STX) is building Bitcoin Capital Markets' and follow @Stacks. Verified X accounts, 250 views minimum. 10 winners of 250 STX each, drawn live on Stacked Up.", "Enter on X"),
   "asof": "Zero Authority bounties & X giveaways · Aug–Dec 2026",
   # Bounties — update weekly from the Notion "STX Legion Bounty Tracker": (week, title, url, entries, impressions, engagement, pool)
   "bounties": [
-   ("Dec 2", "2,500 $STX Giveaway · Week 2/3: If you could borrow against your Bitcoin in self-custody, what would you use it for?", "https://x.com/reubs_btc/status/2128145522468782260", None, None, None, "2,500"),
+   ("Dec 2", "2,500 $STX Giveaway · Week 2/3: If you could borrow against your Bitcoin in self-custody, what would you use it for?", "https://x.com/reubs_btc/status/2128145522468782260", 182, 146908, 8926, "2,500"),
    ("Nov 25", "2,500 $STX Giveaway · Week 1/3: What should your Bitcoin be able to do that it can't today?", "https://x.com/reubs_btc/status/2125622636570947858", 120, 149351, None, "2,500"),
    ("Nov 20", "Why Bitcoin Needs Capital Markets, and How Stacks Is Building Them", "https://zeroauthoritydao.com/bounty/1d6a0519-e084-415a-89e1-3223ac8f0952", 74, 78098, 7039, 500),
    ("Nov 13", "Stacks Clipping Bounty for New Era, Wolf of All Streets and The Block", "https://zeroauthoritydao.com/bounty/9e2ca501-3465-4fb8-962a-3b4b1a6e74fe", 51, 38830, 3013, 500),
