@@ -465,3 +465,11 @@
   @media(max-width:760px){.rm-steps{grid-template-columns:1fr 1fr;row-gap:22px}.rm-steps::before{display:none}}
   .band-pq .btn-primary{background:var(--orange);color:#fff;box-shadow:0 10px 30px -8px rgba(252,100,50,.8)}
   .band-pq .btn-primary:hover{background:#ff7a4d}
+
+/* Featured CMC article */
+.cmc-article{flex-direction:row;padding:0;overflow:hidden;margin-bottom:16px}
+.cmc-article-img{flex:0 0 42%;min-height:260px;background:linear-gradient(135deg,#1a1a1d,#3a2416) center/cover no-repeat}
+.cmc-article-body{flex:1;display:flex;flex-direction:column;padding:26px}
+.cmc-article h3{font-size:24px;line-height:1.2;letter-spacing:-.01em;margin:0 0 10px}
+.cmc-article .post-foot .post-more{margin-left:0}
+@media(max-width:860px){.cmc-article{flex-direction:column}.cmc-article-img{flex-basis:auto;min-height:0;aspect-ratio:16/9}}
