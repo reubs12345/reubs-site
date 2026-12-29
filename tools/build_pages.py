@@ -28,23 +28,30 @@ DATA = {
   "feature": ("stacks-site.jpg", "https://www.stacks.co/", "stacks.co"),
   # Hand-picked @Stacks posts — update weekly: (date, url, short summary)
   "official": [
+   ("Dec 22", "https://x.com/Stacks/status/2135439229132157185", "Five more institutions join the sBTC signer set: Meria, Republic, Four Pillars, Blueprint by Hivemind Capital and Validation Cloud."),
+   ("Dec 21", "https://x.com/Stacks/status/2135084338517864820", "The post-quantum vault is live on testnet. The full network upgrade is now targeted for March 31, 2027."),
+   ("Dec 10", "https://x.com/Stacks/status/2130868917489070107", "Stacks 4.1 is live at Bitcoin block 979,500, with Clarity 7 for every new contract and stronger sBTC security."),
    ("Dec 3", "https://x.com/Stacks/status/2128506788035362923", "Bitcoin staking Bond 4 sells out at 1,045 BTC, with 21Shares back for a fourth bond and Bullish for a second."),
    ("Nov 5", "https://x.com/Stacks/status/2118374509757845952", "Bitcoin staking Bond 3 fills with 1,005 BTC, with Bullish and 21Shares taking part."),
    ("Nov 3", "https://x.com/Stacks/status/2117647454002954485", "BitGo clients can now access Bitcoin staking on Stacks without moving their BTC."),
    ("Oct 16", "https://x.com/Stacks/status/2110841794959470594", "Stacks Q3 recap: 735 BTC across Bonds 1 & 2, staked STX up 25%+ and DEX volume at a 12-month high."),
   ],
-  "roadmap": {"title": "Next on the Stacks post-quantum roadmap", "date": "Dec 4, 2026", "url": "https://www.stacks.co/blog/next-on-the-stacks-pq-roadmap-protected-block-production-and-assets-by-april-2027",
-    "intro": "Stacks Labs is targeting April 2027 for post-quantum protected block production and an opt-in post-quantum vault for assets.",
+  "roadmap": {"title": "Next on the Stacks post-quantum roadmap", "date": "Dec 21, 2026", "url": "https://www.stacks.co/blog/stacks-post-quantum-vault-testnet",
+    "intro": "The post-quantum vault is live on testnet. Stacks Labs is now targeting March 31, 2027 for one network upgrade that brings post-quantum signing to blocks, transactions and accounts.",
     "steps": [("Done", "PQ sBTC transfer", "A post-quantum sBTC transfer on mainnet, as a proof of concept"),
               ("Q1 2027", "Staking key privacy", "New Bitcoin staking bonds hide the staker's public key while BTC is locked"),
-              ("Apr 2027", "Protected blocks + PQ vault", "Blocks signed with a post-quantum signature too, plus an opt-in vault for assets"),
-              ("H2 2027", "Native PQ signing", "Accounts can opt in to post-quantum keys, via a hard fork and SIP vote")],
-    "note": "Proposals from Stacks Labs, subject to development, audits and governance votes."},
+              ("Feb 2027", "PQ vault on mainnet", "An audited, opt-in vault for assets. Live on testnet since December 2026"),
+              ("Mar 31, 2027", "PQ network upgrade", "Post-quantum signing for blocks, transactions and accounts, subject to a SIP vote")],
+    "note": "Targets from Stacks Labs, subject to development, audits and governance votes."},
   "bridges": [
    ("sBTC Bridge", "Bring your BTC to Stacks as sBTC — 1:1 Bitcoin you can use in DeFi.", "https://sbtc.stacks.co/", "sbtc.stacks.co"),
    ("USDC Bridge", "Move USDC from Ethereum to Stacks as USDCx.", "https://bridge.stacks.co/usdc/eth/stx", "bridge.stacks.co"),
   ],
   "podcasts": [
+   ("Unchained", "@laurashin", "Dec 8", "https://x.com/laurashin/status/2130398053467128172", "Can Bitcoin Upgrade Its Cryptography Before AI or Quantum Computers Break It?",
+    ["Muneeb Ali with Jameson Lopp and Ian Smith", "Why picking a new signature scheme may be the easy part", "How fast Bitcoin's value could move to safer addresses"], "https://i.ytimg.com/vi/akUNUMMH7m0/maxresdefault.jpg"),
+   ("Crypto Banter", "YouTube", "Dec 6", "https://www.youtube.com/watch?v=OjschJfANfQ", "Will Bitcoin be Quantum Ready In Time? | Muneeb Ali (LIVE)",
+    ["How much time Bitcoin really has", "Why the fix could come at a serious cost", "What it all means for investors"], "https://i.ytimg.com/vi/OjschJfANfQ/maxresdefault.jpg"),
    ("When Shift Happens", "@KevinWSHPod", "Nov 23", "https://x.com/KevinWSHPod/status/2124855434981068894", 'Muneeb Ali: "We built a network that paid out $500 million in Bitcoin"',
     ["From one burger a day to Princeton and the first Y Combinator batch", "Why Bitcoin's next frontier is the execution layer", "Earning yield from cold storage and protocol bonds explained"], "pod-wsh.jpg"),
    ("New Era Finance Podcast", "@new_era_finance", "Nov 12", "https://x.com/new_era_finance/status/2120939689515610454",
@@ -89,6 +96,10 @@ DATA = {
               ("02", "In-app swaps", "Powered by Zest Protocol CLMM liquidity."),
               ("03", "Earn & portfolio", "DeFi yield hub, Google/Privy STX wallet and portfolio view.")],
   "news": [
+   ("tenero", "Dec 21", "https://x.com/tenero_io/status/2134957675062456615",
+    "Stacks ($STX): 7 day snapshot\n\n→ DEX Volume: $3,791,018 (+54% WoW)\n→ Active Traders: 1,132 (-13% WoW)\n→ Trades: 39,763 (+5% WoW)"),
+   ("tenero", "Dec 1", "https://x.com/tenero_io/status/2127694179560194528",
+    "Stacks ecosystem - November Overview\n\n→ DEX Volume: $23,819,448 (-44% MoM)\n→ Active Traders: 3,925 (-26% MoM)\n→ Trades: 175,465 (-5% MoM)"),
    ("tenero", "Nov 11", "https://x.com/tenero_io/status/2120444463273382358",
     "Tenero is now featured on the @xverse explore page!\n\nAccess Tenero's analytics without leaving your wallet. Every @Stacks token, live, at tenero.io"),
    ("tenero", "Nov 10", "https://x.com/tenero_io/status/2120163003064848407",
@@ -108,11 +119,13 @@ DATA = {
   "tagline": "Weekly livestream on Stacks, Bitcoin and the market.",
   "intro": "Live every Wednesday, 2pm UK / 9am EST — the week in Bitcoin and Stacks, market data from Tenero, DeFi strategies and community spotlights.",
   "links": [("yt", "YouTube", "https://www.youtube.com/@reubsbtc"), ("x", "@StackedUpStream", "https://x.com/StackedUpStream"), ("tt", "TikTok", "https://www.tiktok.com/@stackedupcrypto")],
-  "stats_big": ("12", "Episodes so far"),
+  "stats_big": ("13", "Episodes so far"),
   "stats_big_live": "episodes",
   "stats": [("Weekly", "Every Wednesday"), ("2pm UK", "9am EST"), ("3", "Platforms: YouTube, X, TikTok"), ("Shorts", "On TikTok & YouTube")],
   # episodes: (num, date, watch_url, recap_url, bullets)
   "episodes": [
+   ("13", "Dec 16", "https://youtu.be/9qI3JeNtKGI", "https://x.com/reubs_btc/status/2133210642287153274",
+    ["$BTC at $44K, worst bear since 2015?", "Fed hikes again, ETF flows flip", "@Stacks 4.1 is live", "@Ledger Taproot flaw hits Ordinals"]),
    ("12", "Dec 9", "https://youtu.be/exenzDvCM6k", "https://x.com/reubs_btc/status/2130677170620027166",
     ["$BTC back to $48K after wicking to $40.8K", "Cloudflare post-AI cryptography drama", "@Stacks targets post-quantum security by April 2027", "2,500 $STX giveaway winners"]),
    ("11", "Dec 2", "https://youtu.be/fpVMtt_XhoA", "https://x.com/reubs_btc/status/2128140225159532926",
@@ -206,13 +219,13 @@ DATA["stx-legion"] = {
             ("x", "Join the X chat", "https://x.com/i/chat/group_join/g2094436853315182765/9m6NFbUJ3Q"),
             ("web", "Bounties on Zero Authority", "https://zeroauthoritydao.com/bounty-hub/72bc33ef-ada8-4d1a-bc68-551df2032f0d")],
   "stats_big": ("1.04M", "Impressions from bounty posts"),
-  "stats": [("15", "Bounties hosted"), ("1,097", "Total entries"), ("56.9K", "Total engagements"), ("11,500", "STX reward pools")],
+  "stats": [("16", "Bounties hosted"), ("1,153", "Total entries"), ("56.9K", "Total engagements"), ("14,000", "STX reward pools")],
   # Current open bounty: (title, url, pool, posted, ends). Set to None when nothing is live.
-  "live_bounty": ("2,500 $STX Giveaway · Week 3/3: Which Bitcoin app on Stacks do you use most?", "https://x.com/reubs_btc/status/2130683556653617589", "2,500", "Dec 9", "Dec 16",
-                  "Quote the post with your answer, include 'Stacks ($STX) is building Bitcoin Capital Markets' and follow @Stacks. Verified X accounts, 250 views minimum. 10 winners of 250 STX each, drawn live on Stacked Up.", "Enter on X"),
+  "live_bounty": None,
   "asof": "Zero Authority bounties & X giveaways · Aug–Dec 2026",
   # Bounties — update weekly from the Notion "STX Legion Bounty Tracker": (week, title, url, entries, impressions, engagement, pool)
   "bounties": [
+   ("Dec 9", "2,500 $STX Giveaway · Week 3/3: Which Bitcoin app on Stacks do you use most?", "https://x.com/reubs_btc/status/2130683556653617589", 56, None, None, "2,500"),
    ("Dec 2", "2,500 $STX Giveaway · Week 2/3: If you could borrow against your Bitcoin in self-custody, what would you use it for?", "https://x.com/reubs_btc/status/2128145522468782260", 182, 146908, 8926, "2,500"),
    ("Nov 25", "2,500 $STX Giveaway · Week 1/3: What should your Bitcoin be able to do that it can't today?", "https://x.com/reubs_btc/status/2125622636570947858", 120, 149351, None, "2,500"),
    ("Nov 20", "Why Bitcoin Needs Capital Markets, and How Stacks Is Building Them", "https://zeroauthoritydao.com/bounty/1d6a0519-e084-415a-89e1-3223ac8f0952", 74, 78098, 7039, 500),
@@ -511,7 +524,7 @@ def page(key):
     <div class="label">Latest episode</div>
     <h2 data-live-episode-title>EP.{ep[0]} · {ep[1]}</h2>
     <div class="episode" id="episode" data-live-episode>
-      <a class="facade" id="facade" data-video="{vid}" href="{ep[2]}" target="_blank" rel="noopener" style="background-image:url('../episode-thumbnail.jpg')">
+      <a class="facade" id="facade" data-video="{vid}" href="{ep[2]}" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/{vid}/maxresdefault.jpg'), url('../episode-thumbnail.jpg')">
         <div class="play"><svg viewBox="0 0 24 24"><path fill="#fff" d="M6 4l14 8-14 8z"/></svg></div>
       </a>
     </div>
@@ -577,7 +590,7 @@ def page(key):
         if "podcasts" in d:
             mic = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg>'
             play = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg>'
-            pc = "".join(f'<a class="pod" href="{u}" target="_blank" rel="noopener"><div class="pod-thumb"><img src="../assets/{img}" alt="{esc(show)} episode" loading="lazy"><span class="pod-play">{play}</span></div><div class="who"><b style="color:var(--ink)">{esc(show)}</b><br>{h} · {dt}</div><h3>{hl(t)}</h3><ul class="pod-list">{"".join(f"<li>{hl(x)}</li>" for x in bl)}</ul><span class="post-more">Watch on X →</span></a>' for show, h, dt, u, t, bl, img in d["podcasts"])
+            pc = "".join(f'<a class="pod" href="{u}" target="_blank" rel="noopener"><div class="pod-thumb"><img src="{img if img.startswith("http") else "../assets/" + img}" alt="{esc(show)} episode" loading="lazy"><span class="pod-play">{play}</span></div><div class="who"><b style="color:var(--ink)">{esc(show)}</b><br>{h} · {dt}</div><h3>{hl(t)}</h3><ul class="pod-list">{"".join(f"<li>{hl(x)}</li>" for x in bl)}</ul><span class="post-more">{"Watch on X" if "x.com/" in u else "Watch on YouTube"} →</span></a>' for show, h, dt, u, t, bl, img in d["podcasts"])
             extra_mid = f"""
 
 <section class="band-warm">

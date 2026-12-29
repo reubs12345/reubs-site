@@ -33,7 +33,24 @@
 
   function getJSON(u) { return fetch(u).then(function (r) { if (!r.ok) throw r.status; return r.json(); }); }
 
-  var postsP = getJSON('/api/posts').catch(function () { return null; });
+  // Posts published through Typefully (/api/posts) plus posts made directly on X (extra-posts.json).
+  // Either source can fail on its own: the other one still fills the feeds.
+  function statusId(u) { return (String(u).match(/status\/(\d+)/) || [])[1] || String(u); }
+  function mergePosts(api, extra) {
+    var ok = !!(api && api.accounts), acc = {};
+    if (ok) Object.keys(api.accounts).forEach(function (a) { acc[a] = (api.accounts[a] || []).slice(); });
+    if (Array.isArray(extra)) extra.forEach(function (p) {
+      if (!p || !p.url || !p.date || !p.text || !AUTHORS[p.account]) return;
+      var list = acc[p.account] = acc[p.account] || [], id = statusId(p.url);
+      if (!list.some(function (x) { return statusId(x.url) === id; })) list.push(p);
+    });
+    Object.keys(acc).forEach(function (a) { acc[a].sort(function (x, y) { return new Date(y.date) - new Date(x.date); }); });
+    return Object.keys(acc).length ? { accounts: acc } : null;
+  }
+  var postsP = Promise.all([
+    getJSON('/api/posts').catch(function () { return null; }),
+    getJSON(BASE + 'extra-posts.json').catch(function () { return null; })
+  ]).then(function (r) { return mergePosts(r[0], r[1]); });
   var ytP = document.querySelector('[data-live-episode]') ? getJSON('/api/youtube').catch(function () { return null; }) : Promise.resolve(null);
 
   postsP.then(function (data) {
@@ -65,7 +82,7 @@
         tabs.hidden = false;
         tabs.querySelectorAll('button').forEach(function (b) {
           var a = b.getAttribute('data-acct');
-          if (!(acc[a] || []).length) { b.style.display = 'none'; return; }
+          if ((acc[a] || []).length < 3) { b.style.display = 'none'; return; } // render() needs 3+ posts
           b.addEventListener('click', function () {
             tabs.querySelectorAll('button').forEach(function (x) { x.classList.remove('on'); });
             b.classList.add('on'); render([a]);
